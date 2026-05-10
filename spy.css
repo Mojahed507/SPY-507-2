@@ -1,0 +1,92 @@
+background-image: url("  ");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+
+
+
+
+
+
+/* الحاوية الرئيسية للنافذة */
+.modal {
+    display: none; /* مخفي تماماً عند البداية */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    pointer-events: none; /* السماح بالمرور عبر الحاوية الشفافة */
+}
+
+/* الحاوية المخفية */
+.modal {
+    display: none;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 999999;
+    pointer-events: none;
+}
+
+/* صندوق معلومات الـ Hover */
+.modal-content {
+    position: absolute;
+    background: rgba(10, 10, 10, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 10px;
+    padding: 15px;
+    width: 260px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    direction: rtl; /* للنص العربي */
+}
+
+#modalTitle {
+    color: #00d4ff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+}
+
+.separator {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 8px 0;
+}
+
+#modalDescription {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* تنسيق الأيقونات في الجدول */
+.res-icons {
+    display: flex !important;
+    flex-direction: row-reverse !important; /* هذه الخاصية ستقلب الترتيب بصرياً فوراً */
+    justify-content: flex-end !important;   /* لضمان بقائها في مكانها الصحيح */
+    gap: 8px;
+}
+
+.res-icons img {
+    cursor: help;
+    width: 25px;
+    height: auto;
+    transition: 0.2s;
+}
+
+.res-icons img:hover {
+    transform: translateY(-3px) scale(1.15);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.7));
+}
+
+
+
+
+
+

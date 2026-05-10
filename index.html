@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع التأمين الصحي - جامعة جدة</title>
+    
+    <!-- Fonts & Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --gold: #59a3c5;
+            --dark-glass: rgba(0, 0, 0, 0.75);
+            --border-glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body.loading { overflow: hidden; }
+
+        /* الشاشة الرئيسية (Loader) */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loader-content { text-align: center; }
+        .loader-content h1 { color: var(--gold); font-size: 2.2rem; margin-bottom: 20px; }
+        
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid rgba(89, 109, 197, 0.1);
+            border-top: 5px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* الخلفية الضبابية */
+       /* الخلفية بصورتك الخاصة */
+.bg-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    /* استبدل my-background.jpg باسم صورتك وامتدادها */
+    background: url('images/resp.png'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px) brightness(0.3); /* الضبابية والسطوع */
+    z-index: -2;
+    transform: scale(1.1);
+}
+
+        /* الشريط العلوي */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-right-group { display: flex; align-items: center; gap: 18px; }
+        .nav-logo-img { height: 65px; filter: drop-shadow(0 0 8px rgba(89, 118, 197, 0.5)); }
+        .nav-title { font-weight: 800; font-size: 1.7rem; color: var(--gold); }
+        .nav-left-group { text-align: left; }
+        .nav-dept { font-size: 0.95rem; color: #cccccc; }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 0 0 25px rgba(89, 109, 197, 0.4);
+        }
+
+        /* الكروت الزجاجية */
+        .glass-card {
+            background: var(--dark-glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 45px;
+            padding: 55px;
+            margin: 110px auto;
+            max-width: 1050px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.85);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: var(--gold);
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        h2 { 
+            color: var(--gold); 
+            font-size: 2.3rem; 
+            margin-bottom: 25px; 
+            border-right: 7px solid var(--gold); 
+            padding-right: 18px;
+        }
+
+        p { font-size: 1.35rem; line-height: 2; text-align: justify; color: #f5f5f5; }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background: rgba(255,255,255,0.03);
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid var(--border-glass);
+        }
+
+        footer { padding: 50px; text-align: center; color: #777; font-size: 0.95rem; }
+
+
+
+/* تنسيق تدرج النصوص فوق بعضها */
+.nav-text-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.2;
+}
+
+/* تأثير التوهج (Glow) لاسم الجامعة */
+.glow-text {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(89, 140, 197, 0.8), 
+                 0 0 20px rgba(89, 140, 197, 0.4);
+    animation: text-pulse 2s infinite alternate;
+}
+
+/* تصغير وتنسيق الكلية تحت الجامعة */
+.nav-dept-sub {
+    font-size: 0.85rem;
+    color: #ffffff;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
+
+/* حركة اللوجو عند الضغط */
+.logo-link {
+    transition: transform 0.3s ease;
+}
+
+.logo-link:active {
+    transform: scale(0.9);
+}
+
+/* أنميشن نبض التوهج */
+@keyframes text-pulse {
+    from { text-shadow: 0 0 10px rgba(89, 140, 197, 0.8); }
+    to { text-shadow: 0 0 25px rgba(89, 140, 197, 1), 0 0 35px rgba(89, 140, 197, 0.6); }
+}
+
+/* تصميم الصندوق الصغير والملموم */
+.promo-box-mini {
+    max-width: fit-content; /* يخلي العرض على قد الكلام بالضبط */
+    margin: 40px auto; /* يوسطه في نص الصفحة */
+    background: rgba(255, 255, 255, 0.05); /* شفافية خفيفة */
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--gold);
+    border-radius: 50px; /* زوايا دائرية بالكامل للفخامة */
+    padding: 10px 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.mini-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mini-text {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.mini-btn {
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #000;
+    background-color: var(--gold);
+    text-decoration: none;
+    border-radius: 20px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+}
+
+.mini-btn:hover {
+    background-color: #fff;
+    transform: scale(1.05);
+}
+/* --- ضبط احترافي شامل للجوال --- */
+@media (max-width: 768px) {
+    
+    /* 1. الهيدر: تصغير النص عشان ما يتقطع */
+    header h1 {
+        font-size: 2.2rem !important;
+        padding: 0 10px;
+    }
+    
+    header p {
+        font-size: 1.1rem !important;
+    }
+
+    /* 2. الكروت: إلغاء العرض الثابت وجعلها مرنة */
+    .glass-card {
+        width: 92% !important; /* يأخذ أغلب عرض الشاشة */
+        max-width: none !important;
+        padding: 25px 20px !important;
+        margin: 30px auto !important; /* توسيط تلقائي */
+        border-radius: 25px !important;
+    }
+
+    /* 3. الشريط العلوي: ترتيب العناصر فوق بعض */
+    nav {
+        height: auto !important;
+        padding: 15px 5% !important;
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .nav-right-group {
+        flex-direction: column !important;
+        gap: 10px;
+    }
+
+    .nav-title {
+        font-size: 1.4rem !important;
+    }
+
+    /* 4. النصوص داخل الكروت */
+    h2 {
+        font-size: 1.5rem !important;
+        border-right: 5px solid var(--gold) !important;
+    }
+
+    p {
+        font-size: 1.05rem !important;
+        line-height: 1.6 !important;
+        text-align: right !important; /* ضمان القراءة الصحيحة بالعربي */
+    }
+
+    /* 5. فريق العمل: تحويل الشبكة لعمود واحد */
+    .team-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* 6. الإعلان الملموم: ضبطه للجوال */
+    .promo-box-mini {
+        max-width: 90% !important;
+        border-radius: 15px !important;
+        padding: 15px !important;
+    }
+
+    .mini-content {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+}
+
+/* تنسيق القائمة داخل الكرت */
+.benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.benefits-list li {
+    position: relative;
+    padding-right: 30px; /* مسافة للعلامة */
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #eee;
+}
+
+/* إضافة علامة ذهبية احترافية للنقاط */
+.benefits-list li::before {
+    content: '✦'; /* أيقونة فخمة */
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.note {
+    font-size: 0.95rem;
+    color: var(--gold);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* تصميم شبكة الفهرس */
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.index-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(197, 160, 89, 0.1);
+    transition: 0.4s ease;
+}
+
+.index-item:hover {
+    border-color: var(--gold);
+    background: rgba(89, 163, 197, 0.08);
+    transform: translateY(-5px);
+}
+
+.index-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.index-no {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    font-family: 'Arial', sans-serif;
+    opacity: 0.6;
+}
+
+.index-item h3 {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin: 0;
+}
+
+.index-item p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: #ccc !important;
+    text-align: right !important;
+    margin: 0;
+}
+
+/* تعديل للجوال */
+@media (max-width: 768px) {
+    .index-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/* تنسيق الرابط الأساسي */
+.glow-link {
+    color: #00d4ff; /* لون سماوي احترافي */
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* تأثير التوهج (Glow) عند التمرير */
+.glow-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8), 
+                 0 0 20px rgba(0, 212, 255, 0.5);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+/* تنسيق زر "زيارة الموقع" الصغير */
+.visit-btn {
+    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #aaa;
+    padding: 2px 8px;
+    margin-right: 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+    vertical-align: middle;
+}
+
+.glow-link:hover .visit-btn {
+    background: #00d4ff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+    border-color: transparent;
+}
+
+/* إضافة سهم بسيط بجانب النص */
+.visit-btn i {
+    font-size: 0.6rem;
+}
+>
+
+
+/* تنسيق كرت العضو الأساسي */
+.member-card {
+    position: relative; /* ضروري لتموضع التلميح */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* إنشاء التلميح باستخدام Element Pseudo */
+.member-card::after {
+    content: attr(data-info); /* يجلب النص من data-info */
+    position: absolute;
+    bottom: 120%; /* يظهر فوق الكرت */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(255, 255, 255, 0.1); /* تأثير زجاجي */
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    z-index: 100;
+}
+
+/* المثلث الصغير أسفل التلميح */
+.member-card::before {
+    content: '';
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.2) transparent transparent transparent;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* تأثير الظهور عند مرور الماوس */
+.member-card:hover::after, 
+.member-card:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* تمييز الكرت نفسه عند المرور */
+.member-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold); /* أو اللون الذي تفضله */
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+/* الحاوية الأساسية للأعضاء */
+.team-container {
+    display: flex;
+    flex-wrap: wrap; /* هذا السطر هو السر، يجعلهم يصطفون بجانب بعض وينتقلون لسطر جديد إذا ضاقت المساحة */
+    gap: 15px; /* المسافة بين الكروت */
+    justify-content: center; /* توسيط الكروت في الصفحة */
+    margin-top: 20px;
+}
+
+/* تنسيق الكرت الفردي */
+.member-card {
+    flex: 1 1 calc(30% - 15px); /* يجعل الكرت يأخذ مساحة ثلث الصفحة تقريباً */
+    min-width: 200px; /* أقل عرض للكرت عشان ما يصغر بزيادة في الجوال */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* للموبايل: اجعلهم يأخذون مساحة أكبر */
+@media (max-width: 768px) {
+    .member-card {
+        flex: 1 1 calc(45% - 15px);
+    }
+}
+
+
+
+
+
+
+
+/* ابحث عن الكرت الذي يحتوي على اسم نواف واجعله الأول */
+.member-card:nth-child(7) { /* افترضنا أنه كان الأخير رقم 7 */
+    order: -1; 
+    flex: 1 1 100%; /* اختياري: إذا أريده يأخذ السطر الأول كاملاً وحده */
+}
+
+
+
+
+
+/* التنسيق الجديد للأقسام المعززة بالصور */
+.content-flex {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+/* توزيع متعرج: الأقسام الزوجية تعكس ترتيب الصورة والنص */
+.glass-card:nth-of-type(even) .content-flex {
+    flex-direction: row-reverse;
+}
+
+.content-image {
+    flex: 1;
+    min-width: 320px;
+    perspective: 1000px; /* لإعطاء عمق عند التفاعل */
+}
+
+.content-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* حركة تفاعلية مرنة */
+    cursor: pointer;
+}
+
+/* تأثير التفاعل عند مرور الماوس على الصورة */
+.content-image:hover img {
+    transform: scale(1.05) rotateY(-5deg) rotateX(5deg);
+    box-shadow: 0 20px 50px rgba(89, 163, 197, 0.6);
+    filter: brightness(1.1);
+}
+
+.content-text {
+    flex: 1.5;
+}
+
+/* توافق الجوال */
+@media (max-width: 900px) {
+    .content-flex, .glass-card:nth-of-type(even) .content-flex {
+        flex-direction: column !important;
+    }
+    .content-image {
+        min-width: 100%;
+    }
+}
+
+
+
+    </style>
+</head>
+
+ 
+<!-- لودنج سكرين بقفلها مؤقتا
+<body class="loading">
+
+    <div id="loader">
+        <div class="loader-content">
+            <h1 class="animate__animated animate__pulse animate__infinite">منظومة التأمين الصحي</h1>
+            <div class="spinner"></div>
+        </div>
+    </div>
+-->
+    <div class="bg-overlay"></div>
+
+  <nav>
+    <div class="nav-right-group">
+        <!-- الرابط المضاف للوجو ليرجعك فوق -->
+        <a href="#" class="logo-link">
+            <img src="images/جامعة-جده.png" alt="جامعة جدة" class="nav-logo-img">
+        </a>
+        <div class="nav-text-stack">
+            <div class="nav-title glow-text">جامعة جدة</div>
+            <div class="nav-dept-sub">  التأمين الصحي | المملكة العربيه السعودية</div>
+        </div>
+    </div>
+</nav>
+
+    <header>
+        <h1 class="animate__animated animate__fadeInDown">منظومة التأمين الصحي</h1>
+        <p class="animate__animated animate__fadeInUp" style="font-size: 1.6rem; opacity: 0.9; margin-top: 20px; color: #fff;">مشروع استراتيجي شامل | إدارة الرعاية الصحية</p>
+    </header>
+
+    <main>
+        <!-- المقدمه -->
+    <section class="glass-card" data-aos="fade-up">
+    <h2> المقدمة والأبعاد الاستراتيجية</h2>
+    <div class="card-content">
+        <p>يعد التأمين الصحي الركيزة الأساسية التي يقوم عليها استقرار المجتمعات الحديثة في مواجهة التحديات الصحية المتسارعة؛ فهو يتجاوز كونه وسيلة تمويلية ليصبح منظومة متكاملة تحقق الاستدامة.</p>
+    </div>
+</section>
+
+<!-- 01 -->
+<!-- قسم الفهرس الشارح -->
+<section class="glass-card" data-aos="fade-down">
+    <h2 style="text-align: center; border-right: none; padding: 0; margin-bottom: 40px;">
+        <i class="fas fa-map-signs" style="color: var(--gold); margin-left: 10px;"></i> 
+        خارطة الطريق المعرفية للمشروع
+    </h2>
+
+    <div class="index-grid">
+        <!-- الموضوع 1 -->
+        <div class="index-item">
+            <div class="index-header">
+                <span class="index-no">01</span>
+                <h3>الأسس والمفاهيم</h3>
+            </div>
+            <p>نبدأ باستعراض المقدمة الاستراتيجية، تعريف التأمين الصحي تقنياً، والأهداف الجوهرية التي تضمن استدامة الرعاية الصحية للمجتمع.</p>
+        </div>
+
+        <!-- الموضوع 2 -->
+        <div class="index-item">
+            <div class="index-header">
+                <span class="index-no">02</span>
+                <h3>الحوكمة والرقابة</h3>
+            </div>
+            <p>تسليط الضوء على دور مجلس الضمان الصحي (CHI) والبنك المركزي (SAMA) في حماية حقوق المشتركين وضمان الملاءة المالية للشركات.</p>
+        </div>
+
+        <!-- الموضوع 3 -->
+        <div class="index-item">
+            <div class="index-header">
+                <span class="index-no">03</span>
+                <h3>النطاق التشغيلي</h3>
+            </div>
+            <p>شرح تفصيلي لأنواع التغطيات (ذهبية، فضية)، آلية الاشتراك الرقمي، وكيفية إدارة شبكات مقدمي الخدمة (Network) بكفاءة.</p>
+        </div>
+
+        <!-- الموضوع 4 -->
+        <div class="index-item">
+            <div class="index-header">
+                <span class="index-no">04</span>
+                <h3>مستقبل القطاع</h3>
+            </div>
+            <p>استعراض الثورة الرقمية عبر منصة "نفيس"، التحديات المعاصرة، والحلول الابتكارية المتماشية مع رؤية المملكة 2030.</p>
+        </div>
+    </div>
+
+
+    <p class="note" style="text-align: center; margin-top: 30px;">
+        يمكنك الانتقال مباشرة إلى أي قسم عبر التمرير للأسفل لاستكشاف التفاصيل الأكاديمية العميقة.
+    </p>
+</section>
+
+        <!-- 02 -->
+   
+        <section class="glass-card" data-aos="fade-right">
+            <h2>01. التعريف التقني والنظري</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download.png" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يُعرف التأمين الصحي بأنه آلية مؤسسية لإدارة المخاطر المالية المرتبطة بالصحة، ويعتمد في تشغيله على مبادئ اقتصادية دقيقة:</p>
+                    <ul class="benefits-list">
+                        <li><strong>مبدأ نقل المخاطر:</strong> تحويل العبء المالي لشركة التأمين.</li>
+                        <li><strong>قانون الأعداد الكبيرة:</strong> التوازن التكافلي بين المشتركين.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-left">
+            <h2>02. الأهداف والغايات الجوهرية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download.jfif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يسعى نظام التأمين الصحي لتحقيق توازن مثالي بين جودة الخدمة واستدامة التمويل عبر عدة محاور:</p>
+                    <ul class="benefits-list">
+                        <li><strong>العدالة في الوصول:</strong> إزالة كافة العوائق المادية.</li>
+                        <li><strong>تحفيز التنافسية:</strong> دفع مقدمي الخدمة لتطوير تقنياتهم.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="zoom-in">
+            <h2>03. أهمية النظام في سياق التحول الوطني</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/The-Official-Vision-2030-Logo-Set-Against-the-Riyadh-Night-View-Credits-American-Telephysicians.png" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يمثل التأمين الصحي في المملكة أداة تمكين رئيسية تتماشى مع رؤية 2030 من خلال عولمة المعايير والريادة الرقمية.</p>
+                    <ul class="benefits-list">
+                        <li><strong>الريادة الرقمية:</strong> دمج الأنظمة مع منصة نفيس.</li>
+                        <li><strong>الاستدامة المالية:</strong> كفاءة الإنفاق وتعدد المصادر.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-up">
+            <h2>04. المرجعية التنظيمية والرقابية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/1000_F_130775224_0Ox0Nc26WGlj7mksSoQO2uzQHacNxEzo.jpg" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تخضع منظومة التأمين الصحي لرقابة صارمة من جهتين سياديتين لضمان الشفافية وحماية كافة الأطراف.</p>
+                    <ul class="benefits-list">
+                        <li><strong>مجلس الضمان الصحي (CHI):</strong> الجهة التشريعية والرقابية.</li>
+                        <li><strong>البنك المركزي السعودي (SAMA):</strong> الرقابة المالية.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-right">
+            <h2>05. الفئات المستفيدة</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download (1).jfif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يتميز النظام السعودي بشموليته، حيث صُمم ليغطي كافة الشرائح السكانية تحت مظلة حماية قانونية واحدة.</p>
+                    <ul class="benefits-list">
+                        <li><strong>القطاع الخاص:</strong> الموظفين وعائلاتهم.</li>
+                        <li><strong>قطاع الزوار:</strong> برامج للزوار والمعتمرين.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-left">
+            <h2>06. أنواع التغطية التأمينية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/gradient-luxurious-vip-card-template_23-2149121533.avif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تصنف وثائق التأمين الصحي وفقاً لمستويات التغطية المعتمدة، وتختلف حدود المنفعة بناءً على الفئة المختارة.</p>
+                    <ul class="benefits-list">
+                        <li><strong>المستويات:</strong> (الماسية، الذهبية، الفضية، والأساسية).</li>
+                        <li><strong>الخدمات:</strong> الكشف، الفحوصات، والتنويم.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="zoom-in">
+            <h2>07. آلية الاشتراك والربط التنظيمي</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/Online-registration-system-on-phone.jpg" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تخضع عملية الاشتراك لإجراءات تقنية دقيقة تضمن حقوق الموظف وتحدد مسؤوليات صاحب العمل آلياً.</p>
+                    <ul class="benefits-list">
+                        <li><strong>الربط الفوري:</strong> تكامل مع منصات أبشر ومقيم وقوى.</li>
+                        <li><strong>إضافة التابعين:</strong> إلزامية تسجيل كافة أفراد الأسرة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-up">
+            <h2>08. إدارة شبكات مقدمي الخدمة</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/modern-hospital-architecture-stockcake.webp" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تُمثل المنظومة التشغيلية التي تربط شركات التأمين بالمنشآت الطبية، وتحدد جودة الخيارات للمستفيد.</p>
+                    <ul class="benefits-list">
+                        <li><strong>تصنيف الشبكة:</strong> فئات (A, B, C) بناءً على التجهيزات.</li>
+                        <li><strong>التوجيه الطبي:</strong> مسؤولية السكرتير الطبي في التحقق.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-right">
+            <h2>09. التحول الرقمي ومنصة (نفيس)</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/980624.jpg" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تمثل منصة "نفيس" العمود الفقري للتحول الرقمي، وتعمل كمنصة مركزية لتبادل المعلومات لحظياً.</p>
+                    <ul class="benefits-list">
+                        <li><strong>الموافقات اللحظية:</strong> تقليل فترة انتظار المريض.</li>
+                        <li><strong>تكامل السجلات:</strong> ربط الملف الطبي الرقمي بالموافقة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-left">
+            <h2>10. التحديات الاستراتيجية والتشغيلية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/d352c0b6-7255-4fea-a9da-52c0f18deba4_16x9_1200x676.webp" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يواجه النظام مجموعة من التحديات الديناميكية التي تتطلب استراتيجيات إدارة مخاطر متقدمة.</p>
+                    <ul class="benefits-list">
+                        <li><strong>التضخم الطبي:</strong> ارتفاع تكاليف التقنيات والأدوية.</li>
+                        <li><strong>مخاطر الاحتيال:</strong> ضبط الاستهلاك المفرط للخدمات.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="zoom-in">
+            <h2>11. الحلول الابتكارية لتعزيز الكفاءة</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download (2).jfif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يتبنى القطاع حلولاً تعتمد على التكنولوجيا المتقدمة مثل الذكاء الاصطناعي في الرقابة.</p>
+                    <ul class="benefits-list">
+                        <li><strong>AI في الرقابة:</strong> كشف الأنماط غير الطبيعية في المطالبات.</li>
+                        <li><strong>الطب الوقائي:</strong> التركيز على الكشف المبكر والتحصين.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-up">
+            <h2>12. التحليل المقارن للنماذج الدولية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download (1).png" alt="صورة"></div>
+                <div class="content-text">
+                    <p>يتميز النموذج السعودي بكونه نظاماً هجيناً يجمع بين أفضل الممارسات العالمية ليناسب الخصوصية المحلية.</p>
+                    <ul class="benefits-list">
+                        <li><strong>الطابع التعاوني:</strong> توزيع الفوائض وتجنب الاستغلال.</li>
+                        <li><strong>الاستقرار التنظيمي:</strong> جودة الرقابة المركزية.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-right">
+            <h2>13. استراتيجية التحول الصحي</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/download (3).jfif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>تمثل رؤية 2030 خارطة الطريق لتحويل القطاع إلى منظومة متكاملة محورها الأساسي الإنسان.</p>
+                    <ul class="benefits-list">
+                        <li><strong>نموذج المشتري الواحد:</strong> فصل مقدم الخدمة عن الممول.</li>
+                        <li><strong>تجربة المستفيد:</strong> جعل المريض محور التقييم الرئيسي.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card" data-aos="fade-left">
+            <h2>14. الخلاصة والتوصيات المهنية</h2>
+            <div class="content-flex">
+                <div class="content-image"><img src="images/images (1).jfif" alt="صورة"></div>
+                <div class="content-text">
+                    <p>التأمين الصحي هو عصب الإدارة الطبية الحديثة، والإلمام به هو المعيار الذي يفرق بين الممارس والمحترف.</p>
+                    <ul class="benefits-list">
+                        <li><strong>الاحترافية:</strong> لغة التواصل الأساسية في القطاع.</li>
+                        <li><strong>الرسالة الإنسانية:</strong> كفالة حق العلاج بكرامة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16 -->
+      <section class="glass-card" data-aos="flip-up">
+    <h2>15. فريق العمل</h2>
+    
+    <div class="card-content">
+        <!-- قسم المشرف العلمي -->
+        <div class="supervisor-box">
+            <p>تحت إشراف سعادة الدكتور:</p>
+            <h3>د. أسعد اللهيبي</h3>
+        </div>
+
+        <p style="margin-bottom: 20px; color: var(--gold); font-weight: bold;">أعضاء الفريق البحثي:</p>
+        
+        <div class="team-container">
+          
+            <!-- المساعدين -->
+     <div class="team-container">
+    <!-- أضف النص الذي تريده في data-info -->
+
+    <div class="member-card" data-info=" قراءة رقم : 02 و 03 "><h3>طارق الشعابي</h3></div>
+    <div class="member-card" data-info="قراءة رقم: 04 و 05 "><h3>شامخ الحربي</h3></div>
+    <div class="member-card" data-info="قراءة رقم: 06 و 07 "><h3>ريان الغامدي</h3></div>
+    
+    <div class="member-card" data-info="قراءة رقم: 08 و 09 "><h3>محمد الزهراني</h3></div>
+
+    <div class="member-card" data-info=" قراءة رقم : 10 و 11 "><h3>مراد المعبدي</h3></div>
+    <div class="member-card" data-info="قراءة رقم: 12 و 13 "><h3>نواف حفظي</h3></div>
+    <div class="member-card" data-info="قراءة المقدمة و الخارطة و التعريف و الخلاصه "><h3>مجاهد الشهري</h3></div>
+
+</div>
+
+        <!-- المصادر الموثقة -->
+        <div class="sources-footer">
+            <p><b>المصادر والمرجعيات العلمية:</b></p>
+            <ul class="benefits-list">
+<li>
+    التقارير السنوية واللوائح التنفيذية الصادرة عن 
+    <a href="https://www.chi.gov.sa" target="_blank" class="glow-link">
+        مجلس الضمان الصحي (CHI)
+        <span class="visit-btn">زيارة الموقع <i class="fas fa-external-link-alt"></i></span>
+    </a>
+</li>
+
+<li>
+    الأنظمة التشريعية لقطاع التأمين الصادرة عن 
+    <a href="https://www.sama.gov.sa" target="_blank" class="glow-link">
+        البنك المركزي السعودي (SAMA)
+        <span class="visit-btn">زيارة الموقع <i class="fas fa-external-link-alt"></i></span>
+    </a>
+</li>
+                <li>وثائق برنامج تحول القطاع الصحي ضمن مستهدفات رؤية المملكة 2030.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+<div class="promo-box-mini" data-aos="zoom-in">
+    <div class="mini-content">
+        <span class="mini-text"> لزيارة موقعي الرسمي لطلب تصميم موقع او مشروع  </span>
+        <a href="https://zkxb5.github.io/Spy-Master/" target="_blank" class="mini-btn">اضغط هنا</a>
+    </div>
+</div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1100, once: false });
+
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.body.classList.remove('loading');
+                }, 800);
+            }, 0);
+        });
+
+        if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
+        window.scrollTo(0, 0);
+    </script>
+</body>
+</html>
